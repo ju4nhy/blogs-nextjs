@@ -20,7 +20,8 @@ export default function NavBar() {
           <NavLink href="/blogs/new">create new</NavLink>
           {" | "}
           <em>{session.user?.name} logged in</em>{" "}
-          <button onClick={() => signOut()} className="bg-gray-600 hover:bg-gray-500 px-3 py-1 rounded text-sm">logout</button>
+          <NavLink href="/me">me</NavLink>{" "}
+          <button onClick={() => signOut()} className="bg-gray-600 hover:bg-red-500 px-3 py-1 rounded text-sm">logout</button>
         </>
       ) : (
         <>

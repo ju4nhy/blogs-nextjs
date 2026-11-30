@@ -6,7 +6,6 @@ export const getUsers = async () => {
   const result = await db.query.users.findMany()
   console.log("getUsers fetched:", result.length, result.map((u) => u.username))
   return result
-  //return db.query.users.findMany()
 }
 
 export const getUserWithBlogs = async (username: string) => {
@@ -15,11 +14,9 @@ export const getUserWithBlogs = async (username: string) => {
     with: { blogs: true },
   })
 }
-/*
-export const getUserWithBlogs = async (id: number) => {
+
+export const getUserByToken = async (token: string) => {
   return db.query.users.findFirst({
-    where: eq(users.id, id),
-    with: { blogs: true },
+    where: eq(users.token, token),
   })
 }
-  */
