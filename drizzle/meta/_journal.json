@@ -36,6 +36,13 @@
       "when": 1795691770169,
       "tag": "0004_public_george_stacy",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796040262886,
+      "tag": "0005_wise_stature",
+      "breakpoints": true
     }
   ]
 }
