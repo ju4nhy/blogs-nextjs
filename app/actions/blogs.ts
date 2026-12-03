@@ -3,7 +3,8 @@
 import { auth } from "@/auth"
 import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
-import { addBlog, addLike } from "@/app/services/blogs"
+import { addBlog, addLike, addBlogToReadingList, markAsRead } from "@/app/services/blogs"
+import { getCurrentUser } from "../services/session"
 
 export type BlogFormState = {
   errors?: {
@@ -60,4 +61,31 @@ export const addBlogLike = async (formData: FormData) => {
   await addLike(id)
   revalidatePath(`/blogs/${id}`)
   revalidatePath("/blogs")
+}
+
+
+export const addToReadingList = async (formData: FormData): Promise<void> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    redirect("/login")
+  }
+
+  const blogId = Number(formData.get("blogId"))
+
+  await addBlogToReadingList(user.id, blogId)
+  revalidatePath("/me")
+}
+
+// Tätä ei olla vielä testattu
+export const markBlogAsRead = async (formData: FormData): Promise<void> => {
+  const user = await getCurrentUser()
+  if (!user) {
+    redirect("/login")
+  }
+
+  const readingListId = Number(formData.get("readingListId"))
+  const read = formData.get("read") === "true"
+
+  await markAsRead(user.id, readingListId, read)
+  revalidatePath("/me")
 }
