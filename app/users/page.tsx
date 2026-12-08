@@ -12,7 +12,7 @@ const Users = async () => {
       <ul>
         {users.map((user) => (
           <li key={user.id}>
-            <Link href={`/users/${user.username}`} className="hover:underline">{user.name}</Link>
+            <Link href={`/users/${user.username}`} className="hover:underline hover:text-blue-500">{user.name}</Link>
           </li>
         ))}
       </ul>

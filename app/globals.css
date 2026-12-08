@@ -24,3 +24,64 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.markdown h1 {
+  font-size: 2.0rem;
+  font-weight: bold;
+  margin: 1.0rem 0 1rem;
+  padding: 0.7rem;
+  padding-left: 1.0rem;
+}
+
+.markdown h2 {
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 2rem 0 0.75rem;
+  padding-top: 0.5rem;
+  padding-left: 1.0rem;
+}
+
+.markdown h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.markdown p {
+  margin: 1rem 0;
+  line-height: 0.2;
+  padding: 1.0rem;
+}
+
+.markdown a {
+  color: #3b82f6;
+  text-decoration: underline;
+}
+
+.markdown a:hover {
+  color: #2563eb;
+}
+
+.markdown ul {
+  margin: 1rem 0;
+  padding-left: 2rem;
+  line-height: 1.7;
+  list-style-type: disc;
+}
+
+.markdown ol {
+  margin: 1rem 0;
+  padding-left: 2rem;
+  line-height: 1.7;
+  list-style-type: decimal;
+}
+
+.markdown li {
+  margin: 0.5rem 0;
+}
+
+.markdown hr {
+  margin: 2rem 0;
+  opacity: 0.2;
+  padding: 1.0rem;
+}

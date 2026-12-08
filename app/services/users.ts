@@ -4,7 +4,6 @@ import { users, blogs } from "../../db/schema"
 
 export const getUsers = async () => {
   const result = await db.query.users.findMany()
-  console.log("getUsers fetched:", result.length, result.map((u) => u.username))
   return result
 }
 

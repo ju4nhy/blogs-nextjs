@@ -63,7 +63,6 @@ export const addBlogLike = async (formData: FormData) => {
   revalidatePath("/blogs")
 }
 
-
 export const addToReadingList = async (formData: FormData): Promise<void> => {
   const user = await getCurrentUser()
   if (!user) {
@@ -76,7 +75,6 @@ export const addToReadingList = async (formData: FormData): Promise<void> => {
   revalidatePath("/me")
 }
 
-// Tätä ei olla vielä testattu
 export const markBlogAsRead = async (formData: FormData): Promise<void> => {
   const user = await getCurrentUser()
   if (!user) {
