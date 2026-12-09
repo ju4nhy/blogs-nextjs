@@ -24,17 +24,17 @@ const Blogs = async ({
             />
           </label>
         </div>
-        <button type="submit" className="bg-gray-600 hover:bg-gray-500 px-3 py-1 rounded text-sm">Search</button>
+        <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 rounded text-sm">Search</button>
       </form>
       <ul className="space-y-2 mt-4">
         {blogs.map(blog => (
-          <li key={blog.id} className="bg-blue-950 border rounded p-3 hover:bg-blue-400">
+          <li key={blog.id} className="bg-gray-900 border rounded p-2 hover:bg-gray-600">
             <Link
               href={`/blogs/${blog.id}`}
               className="flex justify-between gap-4 text-white hover:underline"
             >
               <div>
-                <p>{blog.title}</p>
+                <p className="text-green-500">{blog.title}</p>
                 <p className="text-sm">by {blog.author}</p>
               </div>
               <div className="flex flex-col items-end justify-between text-sm min-w-0">

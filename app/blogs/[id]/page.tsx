@@ -33,7 +33,7 @@ const BlogPage = async ({ params }: { params: Promise<{ id: string }> }) => {
         <form action={addToReadingList}>
           <input type="hidden" name="blogId" value={blog.id} />
           {canAddToList ?
-            <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-2 ml-4 rounded text-sm">
+            <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-2 rounded text-sm">
               Add to reading list
             </button>
           : null}

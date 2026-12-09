@@ -19,7 +19,7 @@ const UserPage = async ({ params }: { params: Promise<{ username: string }> }) =
       <ul>
         {user.blogs.map((blog) => (
           <li key={blog.id}>
-            <Link href={`/blogs/${blog.id}`} className="hover:underline">{blog.title}</Link>
+            <Link href={`/blogs/${blog.id}`} className="hover:text-green-500">{blog.title}</Link>
           </li>
         ))}
       </ul>
