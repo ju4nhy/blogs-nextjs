@@ -16,9 +16,10 @@ export default function RegisterPage() {
       <h2 className="text-2xl font-bold mb-4">Register</h2>
       <form action={formAction}>
         <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3">
-          <label>Username</label>
+          <label htmlFor="username">Username</label>
           <div>
             <input 
+              id="username"
               type="text" 
               name="username" 
               required 
@@ -26,13 +27,13 @@ export default function RegisterPage() {
               className="rounded bg-white px-3 py-1.5 text-black" 
             />
             {state.errors?.username && (
-              <p style={{ color: "red" }}>{state.errors.username}</p>
+              <p data-testid="username-error" style={{ color: "red" }}>{state.errors.username}</p>
             )}
           </div>
-
-          <label>Name</label>
+          <label htmlFor="name">Name</label>
           <div>
             <input 
+              id="name"
               type="text" 
               name="name" 
               required 
@@ -40,36 +41,40 @@ export default function RegisterPage() {
               className="rounded bg-white px-3 py-1.5 text-black" 
             />
           </div>
-          <label>Password</label>
-
+          <label htmlFor="password">Password</label>
           <div>
             <input 
+              id="password"
               type="password" 
               name="password" 
               required 
               className="rounded bg-white px-3 py-1.5 text-black" 
             />
             {state.errors?.password && (
-              <p style={{ color: "red" }}>{state.errors.password}</p>
+              <p data-testid="password-error" style={{ color: "red" }}>{state.errors.password}</p>
             )}
           </div>
-
-
-          <label>Confirm password</label>
+          <label htmlFor="passwordConfirm">Confirm Password</label>
           <div>
             <input 
+              id="passwordConfirm"
               type="password" 
               name="passwordConfirm" 
               required 
               className="rounded bg-white px-3 py-1.5 text-black" 
             />
             {state.errors?.passwordConfirm && (
-              <p style={{ color: "red" }}>{state.errors.passwordConfirm}</p>
+              <p data-testid="passwordConfirm-error" style={{ color: "red" }}>{state.errors.passwordConfirm}</p>
             )}
           </div>
-          
         </div>
-        <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-2 rounded text-sm">Register</button>
+        <button 
+          type="submit" 
+          className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-2 rounded text-sm"
+          data-testid="register-button"
+        >
+          Register
+        </button>
       </form>
     </div>
   )

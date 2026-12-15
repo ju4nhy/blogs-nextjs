@@ -33,7 +33,7 @@ const NewBlog = () => {
       <h2 className="text-2xl font-bold mb-4">Create a new blog</h2>
       <form action={formAction}>
         <div className="grid grid-cols-[auto_1fr] items-center gap-x-4 gap-y-3">
-          <label>Title</label>
+          <label htmlFor="title">Title</label>
           <div>
           <input 
               id="title" 
@@ -47,7 +47,7 @@ const NewBlog = () => {
           )}
           </div>
         
-          <label>Author</label>
+          <label htmlFor="author">Author</label>
           <div>
           <input 
             id="author" 
@@ -61,7 +61,7 @@ const NewBlog = () => {
           )}
         </div>
       
-          <label>Url</label>
+          <label htmlFor="url">URL</label>
           <div>
           <input 
             id="url" 
@@ -75,7 +75,7 @@ const NewBlog = () => {
           )}
           </div>
         </div>
-        <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-4 rounded text-sm">Create</button>
+        <button type="submit" data-testid="create-blog-button" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-4 rounded text-sm">Create</button>
       </form>
     </div>
   )

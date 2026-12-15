@@ -17,16 +17,17 @@ const Blogs = async ({
         <div className="mb-2">
           <label className="bg-white text-black">
             <input 
-            type="text" 
-            name="filter" 
-            defaultValue={filter} 
-            className="rounded bg-white px-3 py-1.5 text-black" 
+              data-testid="filter-input"
+              type="text" 
+              name="filter" 
+              defaultValue={filter} 
+              className="rounded bg-white px-3 py-1.5 text-black" 
             />
           </label>
         </div>
-        <button type="submit" className="bg-gray-600 hover:bg-green-500 px-3 py-1 rounded text-sm">Search</button>
+        <button type="submit" data-testid="search-button" className="bg-gray-600 hover:bg-green-500 px-3 py-1 rounded text-sm">Search</button>
       </form>
-      <ul className="space-y-2 mt-4">
+      <ul data-testid="blogs-list" className="space-y-2 mt-4">
         {blogs.map(blog => (
           <li key={blog.id} className="bg-gray-900 border rounded p-2 hover:bg-gray-600">
             <Link
@@ -39,7 +40,7 @@ const Blogs = async ({
               </div>
               <div className="flex flex-col items-end justify-between text-sm min-w-0">
                 <p className="break-all text-right">URL: {blog.url}</p>
-                <p>LIKES: {blog.likes}</p>
+                <p>{blog.likes} likes</p>
               </div>
             </Link>
           </li>
