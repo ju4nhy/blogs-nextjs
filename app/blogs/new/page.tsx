@@ -60,19 +60,18 @@ const NewBlog = () => {
             <p style={{ color: "red" }}>{state.errors.author}</p>
           )}
         </div>
-      
           <label htmlFor="url">URL</label>
           <div>
-          <input 
-            id="url" 
-            name="url" 
-            type="text" 
-            defaultValue={state.values?.url} 
-            className="rounded bg-white px-3 py-1.5 text-black" 
-          />
-          {state.errors?.url && (
-            <p style={{ color: "red" }}>{state.errors.url}</p>
-          )}
+            <input 
+              id="url" 
+              name="url" 
+              type="text" 
+              defaultValue={state.values?.url} 
+              className="rounded bg-white px-3 py-1.5 text-black" 
+            />
+            {state.errors?.url && (
+              <p style={{ color: "red" }}>{state.errors.url}</p>
+            )}
           </div>
         </div>
         <button type="submit" data-testid="create-blog-button" className="bg-gray-600 hover:bg-green-500 px-3 py-1 mt-4 rounded text-sm">Create</button>
